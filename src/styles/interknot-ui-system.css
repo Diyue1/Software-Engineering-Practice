@@ -1,0 +1,443 @@
+/* 绳网UI系统 - 融合两个项目的设计 */
+:root {
+  /* 绳网主色调 - 基于interknot.shenmedouyou.top */
+  --interknot-primary: #FF6B35;
+  --interknot-primary-hover: #FF8A65;
+  --interknot-primary-pressed: #E65100;
+  --interknot-primary-light: rgba(255, 107, 53, 0.15);
+  --interknot-primary-lighter: rgba(255, 107, 53, 0.08);
+  
+  /* 绳网渐变色 */
+  --interknot-gradient-primary: linear-gradient(135deg, #FF6B35 0%, #FF9800 100%);
+  --interknot-gradient-secondary: linear-gradient(45deg, #FF6B35, #FFB74D);
+  --interknot-gradient-bg: linear-gradient(180deg, #0A0A0C 0%, #1A1A1E 100%);
+  
+  /* 绳网背景色 */
+  --interknot-bg-primary: #0A0A0C;
+  --interknot-bg-secondary: #1A1A1E;
+  --interknot-bg-card: rgba(26, 26, 30, 0.8);
+  --interknot-bg-overlay: rgba(10, 10, 12, 0.95);
+  --interknot-bg-glass: rgba(255, 255, 255, 0.05);
+  
+  /* 绳网文字颜色 */
+  --interknot-text-primary: #FFFFFF;
+  --interknot-text-secondary: rgba(255, 255, 255, 0.85);
+  --interknot-text-tertiary: rgba(255, 255, 255, 0.6);
+  --interknot-text-disabled: rgba(255, 255, 255, 0.4);
+  
+  /* 绳网边框颜色 */
+  --interknot-border-primary: rgba(255, 107, 53, 0.3);
+  --interknot-border-secondary: rgba(255, 255, 255, 0.1);
+  --interknot-border-hover: rgba(255, 107, 53, 0.5);
+  --interknot-border-active: rgba(255, 107, 53, 0.8);
+  
+  /* 绳网阴影 */
+  --interknot-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --interknot-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --interknot-shadow-lg: 0 8px 32px rgba(255, 107, 53, 0.2);
+  --interknot-shadow-glow: 0 0 20px rgba(255, 107, 53, 0.4);
+  --interknot-shadow-neon: 0 0 10px rgba(255, 107, 53, 0.6);
+  
+  /* 绳网圆角 */
+  --interknot-radius-xs: 4px;
+  --interknot-radius-sm: 6px;
+  --interknot-radius-md: 8px;
+  --interknot-radius-lg: 12px;
+  --interknot-radius-xl: 16px;
+  
+  /* 绳网动画 */
+  --interknot-transition-fast: 0.15s ease;
+  --interknot-transition-normal: 0.25s ease;
+  --interknot-transition-slow: 0.4s ease;
+  
+  /* 绳网布局尺寸 */
+  --interknot-container-max-width: 1200px;
+  --interknot-card-width: 300px;
+  --interknot-card-height: 400px;
+  --interknot-image-height: 200px;
+  --interknot-header-height: 60px;
+  --interknot-sidebar-width: 240px;
+  
+  /* 绳网字体 */
+  --interknot-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --interknot-font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* 全局样式重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--interknot-gradient-bg);
+  color: var(--interknot-text-primary);
+  font-family: var(--interknot-font-family);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 绳网滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--interknot-gradient-primary);
+  border-radius: 3px;
+  transition: background var(--interknot-transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--interknot-gradient-secondary);
+}
+
+/* 选中文本样式 */
+::selection {
+  background: var(--interknot-primary-light);
+  color: var(--interknot-text-primary);
+}
+
+/* 绳网UI组件样式 */
+.interknot-gradient-text {
+  background: var(--interknot-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.interknot-glow {
+  box-shadow: var(--interknot-shadow-glow);
+}
+
+.interknot-card {
+  background: var(--interknot-bg-card);
+  border: 1px solid var(--interknot-border-primary);
+  border-radius: var(--interknot-radius-lg);
+  backdrop-filter: blur(20px);
+  transition: all var(--interknot-transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.interknot-card:hover {
+  border-color: var(--interknot-border-hover);
+  box-shadow: var(--interknot-shadow-lg);
+  transform: translateY(-4px);
+}
+
+.interknot-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--interknot-gradient-primary);
+  opacity: 0;
+  transition: opacity var(--interknot-transition-normal);
+}
+
+.interknot-card:hover::before {
+  opacity: 1;
+}
+
+.interknot-button-primary {
+  background: var(--interknot-gradient-primary);
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: var(--interknot-radius-md);
+  transition: all var(--interknot-transition-fast);
+  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.interknot-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--interknot-shadow-md);
+}
+
+.interknot-button-primary:active {
+  transform: translateY(0);
+}
+
+.interknot-button-secondary {
+  background: var(--interknot-bg-glass);
+  border: 1px solid var(--interknot-border-secondary);
+  color: var(--interknot-text-primary);
+  border-radius: var(--interknot-radius-md);
+  transition: all var(--interknot-transition-fast);
+  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.interknot-button-secondary:hover {
+  border-color: var(--interknot-border-hover);
+  background: var(--interknot-primary-lighter);
+}
+
+.interknot-input {
+  background: var(--interknot-bg-glass);
+  border: 1px solid var(--interknot-border-secondary);
+  color: var(--interknot-text-primary);
+  border-radius: var(--interknot-radius-md);
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all var(--interknot-transition-fast);
+  backdrop-filter: blur(10px);
+}
+
+.interknot-input:focus {
+  outline: none;
+  border-color: var(--interknot-border-active);
+  box-shadow: var(--interknot-shadow-neon);
+}
+
+.interknot-input::placeholder {
+  color: var(--interknot-text-disabled);
+}
+
+/* 绳网网格布局 */
+.interknot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--interknot-card-width));
+  gap: 8px;
+  justify-content: center;
+  padding: 12px;
+  max-width: var(--interknot-container-max-width);
+  margin: 0 auto;
+}
+
+/* 绳网动画效果 */
+@keyframes interknot-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes interknot-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 107, 53, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+  }
+}
+
+@keyframes interknot-slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes interknot-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes interknot-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 动画工具类 */
+.interknot-animate-pulse {
+  animation: interknot-pulse 2s infinite;
+}
+
+.interknot-animate-glow {
+  animation: interknot-glow 2s ease-in-out infinite;
+}
+
+.interknot-animate-slide-in-up {
+  animation: interknot-slide-in-up 0.5s ease-out;
+}
+
+.interknot-animate-fade-in {
+  animation: interknot-fade-in 0.3s ease-out;
+}
+
+.interknot-animate-scale-in {
+  animation: interknot-scale-in 0.4s ease-out;
+}
+
+/* 绳网特殊效果 */
+.interknot-neon-border {
+  border: 1px solid var(--interknot-primary);
+  box-shadow: 
+    0 0 10px rgba(255, 107, 53, 0.3),
+    inset 0 0 10px rgba(255, 107, 53, 0.1);
+}
+
+.interknot-glass-effect {
+  background: var(--interknot-bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--interknot-border-secondary);
+}
+
+.interknot-holographic {
+  background: linear-gradient(
+    45deg,
+    rgba(255, 107, 53, 0.1) 0%,
+    rgba(0, 188, 212, 0.1) 25%,
+    rgba(76, 175, 80, 0.1) 50%,
+    rgba(255, 152, 0, 0.1) 75%,
+    rgba(255, 107, 53, 0.1) 100%
+  );
+  background-size: 400% 400%;
+  animation: holographic-shift 3s ease-in-out infinite;
+}
+
+@keyframes holographic-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 绳网状态标识 */
+.interknot-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: var(--interknot-radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+}
+
+.interknot-badge.top {
+  background: var(--interknot-primary);
+}
+
+.interknot-badge.hot {
+  background: #FF6B35;
+}
+
+.interknot-badge.new {
+  background: #4CAF50;
+}
+
+/* 响应式断点 */
+@media (max-width: 1200px) {
+  :root {
+    --interknot-container-max-width: 100%;
+    --interknot-card-width: 280px;
+    --interknot-card-height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --interknot-radius-xs: 3px;
+    --interknot-radius-sm: 4px;
+    --interknot-radius-md: 6px;
+    --interknot-radius-lg: 8px;
+    --interknot-radius-xl: 10px;
+    --interknot-container-max-width: 100%;
+    --interknot-card-width: 160px;
+    --interknot-card-height: 220px;
+    --interknot-image-height: 120px;
+    --interknot-header-height: 50px;
+    --interknot-sidebar-width: 0px;
+  }
+  
+  .interknot-grid {
+    grid-template-columns: repeat(auto-fill, var(--interknot-card-width));
+    gap: 12px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --interknot-card-width: 140px;
+    --interknot-card-height: 200px;
+    --interknot-image-height: 100px;
+  }
+  
+  .interknot-grid {
+    grid-template-columns: repeat(auto-fill, var(--interknot-card-width));
+    gap: 8px;
+    padding: 8px;
+  }
+}
+
+/* 深色模式优化 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --interknot-bg-primary: #0A0A0C;
+    --interknot-bg-secondary: #141418;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  :root {
+    --interknot-border-primary: rgba(255, 107, 53, 0.5);
+    --interknot-border-hover: rgba(255, 107, 53, 0.8);
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .interknot-card {
+    border: 1px solid #ccc;
+    background: white;
+  }
+}
